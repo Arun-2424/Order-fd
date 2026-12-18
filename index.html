@@ -90,7 +90,7 @@ textarea{width:100%;min-height:70px;margin-top:6px}
 </head>
 <body>
 <header class="top"><div class="bar">
-<button class="logo" data-a="home">Kongu Bites</button>
+<button class="logo" data-a="home">Arun Bites</button>
 <select id="area" aria-label="Delivery area"><option>Perundurai Road</option><option>Brough Road</option><option>Bus Stand</option><option>Surampatti</option><option>Veerappanchatram</option></select>
 <input id="q" type="search" placeholder="Search restaurants or dishes" aria-label="Search restaurants or dishes">
 <button class="btn ghost" data-a="orders">Orders</button>
@@ -104,7 +104,7 @@ textarea{width:100%;min-height:70px;margin-top:6px}
 <div id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-const VPA='kongubites@upi';/* replace with your real merchant UPI ID */
+const VPA='arunbites@upi';/* replace with your real merchant UPI ID */
 const R=[
 {id:1,name:"Kongu Biryani House",cuisine:["Biryani","Non-veg"],rating:4.5,time:28,cost:250,veg:false,e:"🍛",offer:"50% off up to ₹100",menu:[["Chicken Dum Biryani",220,0,"Seeraga samba rice, slow cooked"],["Mutton Biryani",320,0,"Tender mutton, whole spices"],["Veg Biryani",170,1,"Seasonal vegetables, mint raita"],["Chicken 65",180,0,"Crisp, curry leaf tempering"],["Egg Biryani",160,0,"Boiled eggs, masala rice"]]},
 {id:2,name:"Annapoorna Meals",cuisine:["South Indian","Meals"],rating:4.3,time:25,cost:150,veg:true,e:"🍽️",offer:"Free delivery",menu:[["Full Meals",140,1,"Rice, sambar, rasam, 3 curries, curd"],["Ghee Pongal",90,1,"Pepper and cashew, with vada"],["Curd Rice",80,1,"Pomegranate and mustard"],["Payasam",50,1,"Semiya payasam, cup"],["Filter Coffee",35,1,"Strong decoction, hot"]]},
@@ -180,7 +180,7 @@ return h+S.orders.map(o=>{const k=stage(o),eta=Math.max(0,Math.ceil((T[3]-(Date.
 <p class="mute">Order ${o.id}, ${inr(o.total)}, paid by ${o.pay}<br>Deliver to: ${esc(o.addr)}</p>
 ${k==3?`<div class="stars" aria-label="Rate this order">${[1,2,3,4,5].map(n=>`<button class="${(o.rate||0)>=n?'on':''}" data-a="rate" data-id="${o.id}" data-n="${n}" aria-label="${n} star">★</button>`).join('')}</div>`:''}
 <button class="btn ghost" data-a="reorder" data-id="${o.id}">Order again</button></div>`}).join('')}
-const upiLink=()=>'pa='+VPA+'&pn='+encodeURIComponent('Kongu Bites')+'&am='+S.pend.total.toFixed(2)+'&cu=INR&tn='+S.pend.id;
+const upiLink=()=>'pa='+VPA+'&pn='+encodeURIComponent('Arun Bites')+'&am='+S.pend.total.toFixed(2)+'&cu=INR&tn='+S.pend.id;
 function upiHTML(){const p=S.pend,l=upiLink();
 return `<div class="dh"><h2>Pay with UPI</h2><button class="x" data-a="backcart" aria-label="Back to cart">✕</button></div><p class="pamt">${inr(p.total)}</p><p class="mute">Order ${p.id}</p>
 ${S.pst?`<div class="empty"><p><b>${S.pst=='collect'?'Request sent to '+esc(S.uid)+'. Approve it in your UPI app…':'Checking your payment…'}</b></p></div>`:`<h2 style="font-size:1.05rem;margin-top:14px">Pay using an app</h2>
